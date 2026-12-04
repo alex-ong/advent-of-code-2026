@@ -1,0 +1,43 @@
+[project]
+name = "day1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "alexo", email = "the.onga@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+day1 = "day1:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-html>=4.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+python_files = ["*_tests.py"]
+addopts = [
+    "--cov=day1",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-fail-under=100",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+src = ["src", "test"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
