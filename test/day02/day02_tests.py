@@ -48,4 +48,7 @@ def test_main_reads_input_and_prints_distance(
 
     day02.main()
 
-    assert capsys.readouterr().out == "Total distance: 16\n"
+    assert capsys.readouterr().out == (
+        "Total distance: 16\n"
+        "Total distance of longest path: 32\n"
+    )
