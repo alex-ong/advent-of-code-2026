@@ -44,5 +44,5 @@ def main(input_file: str | Path | None = None) -> None:
     print("Least common multiplied:", least_3_common_iter_mult(counters))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     main()

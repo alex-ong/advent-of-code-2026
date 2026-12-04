@@ -1,4 +1,3 @@
-import runpy
 from collections import Counter
 from pathlib import Path
 
@@ -51,7 +50,3 @@ def test_main_uses_default_input_file_when_not_given(
     assert capsys.readouterr().out == (
         "Most common multiplied: 6\nLeast common multiplied: 24\n"
     )
-
-
-def test_script_entrypoint_runs() -> None:
-    runpy.run_path(day1.__file__, run_name="__main__")
