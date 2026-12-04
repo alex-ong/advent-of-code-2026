@@ -1,5 +1,5 @@
 [project]
-name = "day1"
+name = "day01"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -10,7 +10,7 @@ requires-python = ">=3.14"
 dependencies = []
 
 [project.scripts]
-day1 = "day1:main"
+day01 = "day01:main"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
@@ -29,7 +29,8 @@ dev = [
 testpaths = ["test"]
 python_files = ["*_tests.py"]
 addopts = [
-    "--cov=day1",
+    "--cov=day01",
+    "--cov=day02",
     "--cov-branch",
     "--cov-report=term-missing",
     "--cov-fail-under=100",
