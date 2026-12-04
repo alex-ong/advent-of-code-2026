@@ -1,0 +1,65 @@
+name: Tests and coverage
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: 0.12.5
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Set short commit hash
+        run: echo "GIT_SHA_SHORT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Create report directory
+        run: mkdir -p site
+
+      - name: Run tests and generate reports
+        run: uv run pytest --html=site/test-report.html --self-contained-html --junitxml=site/junit.xml --cov-report=xml:site/coverage.xml
+
+      - name: Generate test and coverage badges
+        run: |
+          uv run coverage html --directory=site/coverage --title="Coverage Report (${GIT_SHA_SHORT})"
+          uv run genbadge coverage --input-file site/coverage.xml --output-file site/coverage.svg --local
+          uv run genbadge tests --input-file site/junit.xml --output-file site/tests.svg --local --threshold 100
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publish latest report
+        id: deployment
+        uses: actions/deploy-pages@v4
